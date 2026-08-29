@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>Gerador · Aventuras de Bolso (Dark)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+    <style>
+        /* RESET e base MOBILE-FIRST */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #181818;
+            background-image: radial-gradient(circle at 20% 30%, #2a2a2a 1px, transparent 1px),
+                              radial-gradient(circle at 80% 70%, #2a2a2a 1px, transparent 1px);
+            background-size: 40px 40px;
+            font-family: 'Crimson Text', 'Georgia', serif;
+            color: #e0d6c8;
+            padding: 16px 12px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 980px;
+            width: 100%;
+            background: #242424;
+            background-image: linear-gradient(145deg, #2a2a2a 0%, #1e1e1e 100%);
+            border: 2px solid #5a4a3a;
+            border-radius: 12px 12px 8px 8px;
+            padding: 18px 16px 16px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7), inset 0 0 0 1px #3a322a;
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            border-bottom: 2px double #5a4a3a;
+            padding-bottom: 10px;
+            margin-bottom: 18px;
+        }
+
+        .header h1 {
+            font-family: 'Cinzel', serif;
+            font-weight: 900;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            color: #d4c4b0;
+            text-shadow: 2px 2px 0 #3a2a1a;
+            margin-bottom: -4px;
+            line-height: 1.1;
+        }
+
+        .header .sub {
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            color: #9a8a7a;
+            text-transform: uppercase;
+            border-top: 1px solid #5a4a3a;
+            display: inline-block;
+            padding-top: 4px;
+        }
+
+        .header .byline {
+            font-style: italic;
+            font-size: 0.7rem;
+            color: #8a7a6a;
+            margin-top: 2px;
+        }
+
+        /* TÍTULOS */
+        h2 {
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #d4c4b0;
+            margin: 16px 0 10px 0;
+            padding-left: 10px;
+            border-left: 4px solid #6a5a4a;
+            letter-spacing: 0.5px;
+        }
+
+        /* ROWS */
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 12px;
+            margin-bottom: 4px;
+        }
+
+        .col {
+            flex: 1 1 100%;
+            min-width: 0;
+        }
+
+        /* LABELS, INPUTS, SELECTS */
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: #c0b0a0;
+            margin-top: 4px;
+            letter-spacing: 0.2px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #5a4a3a;
+            border-radius: 6px;
+            background: #2e2e2e;
+            font-family: 'Crimson Text', serif;
+            font-size: 0.95rem;
+            color: #e0d6c8;
+            transition: 0.2s;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #9a8a7a;
+            box-shadow: 0 0 0 3px rgba(154, 138, 122, 0.2);
+        }
+
+        .attr-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .attr-group input {
+            width: 70px;
+            text-align: center;
+            font-weight: 600;
+            flex: 0 0 auto;
+        }
+
+        /* BOTÕES */
+        .btn-roll {
+            background: #3a322a;
+            border: 1px solid #5a4a3a;
+            border-radius: 6px;
+            padding: 6px 14px;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 0.7rem;
+            color: #d4c4b0;
+            cursor: pointer;
+            transition: 0.2s;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 0 #1a1a1a;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .btn-roll:hover {
+            background: #5a4a3a;
+            color: #f0e8e0;
+            border-color: #8a7a6a;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 0 #1a1a1a;
+        }
+
+        .btn-roll:active {
+            transform: translateY(2px);
+            box-shadow: 0 0px 0 #1a1a1a;
+        }
+
+        .btn-primary {
+            background: #4a3a2a;
+            border: none;
+            border-radius: 40px;
+            padding: 14px 20px;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #f0e8e0;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+            letter-spacing: 2px;
+            box-shadow: 0 4px 0 #1a1a1a;
+            border: 1px solid #6a5a4a;
+            margin: 12px 0 8px 0;
+        }
+
+        .btn-primary:hover {
+            background: #5a4a3a;
+            transform: scale(1.01);
+            box-shadow: 0 6px 0 #1a1a1a;
+        }
+
+        .btn-primary:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #1a1a1a;
+        }
+
+        /* NOME */
+        .nome-group {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nome-group input {
+            flex: 1 1 0;
+            min-width: 120px;
+        }
+
+        .btn-nome {
+            background: #3a322a;
+            border: 1px solid #5a4a3a;
+            border-radius: 6px;
+            padding: 8px 14px;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 0.75rem;
+            color: #d4c4b0;
+            cursor: pointer;
+            transition: 0.2s;
+            white-space: nowrap;
+            box-shadow: 0 2px 0 #1a1a1a;
+            flex-shrink: 0;
+        }
+
+        .btn-nome:hover {
+            background: #5a4a3a;
+            color: #f0e8e0;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 0 #1a1a1a;
+        }
+
+        .btn-nome:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #1a1a1a;
+        }
+
+        /* MOEDAS */
+        .moedas-input {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .moedas-input input {
+            width: 80px;
+            text-align: center;
+            font-weight: 600;
+            flex: 0 0 auto;
+        }
+
+        .moedas-input span {
+            font-weight: 600;
+            color: #c0b0a0;
+        }
+
+        /* ===== FICHA (VISUALIZAÇÃO) ===== */
+        .ficha {
+            background: #2a2a2a;
+            background-image: linear-gradient(160deg, #2e2e2e 0%, #242424 100%);
+            border-radius: 12px;
+            padding: 18px 16px;
+            margin-bottom: 16px;
+            border: 1px solid #4a3a2a;
+            box-shadow: inset 0 0 0 1px #3a322a, 0 6px 12px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+
+        .ficha h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            border-bottom: 2px solid #5a4a3a;
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+            color: #d4c4b0;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 0 #3a2a1a;
+            padding-right: 80px; /* espaço para o botão copiar */
+        }
+
+        .ficha p {
+            margin: 4px 0;
+            line-height: 1.5;
+            font-size: 0.95rem;
+            color: #d0c8bc;
+        }
+
+        .ficha strong {
+            color: #d4c4b0;
+            font-weight: 600;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2px 20px;
+        }
+
+        .desc-habilidade {
+            background: #2e2e2e;
+            padding: 6px 12px;
+            border-radius: 6px;
+            border-left: 4px solid #6a5a4a;
+            font-style: italic;
+            margin-top: 4px;
+            font-size: 0.85rem;
+            color: #c0b0a0;
+        }
+
+        .btn-copiar {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: #3a322a;
+            border: 1px solid #5a4a3a;
+            border-radius: 6px;
+            padding: 5px 12px;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 0.65rem;
+            color: #d4c4b0;
+            cursor: pointer;
+            transition: 0.2s;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 0 #1a1a1a;
+        }
+
+        .btn-copiar:hover {
+            background: #5a4a3a;
+            color: #f0e8e0;
+            border-color: #8a7a6a;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 0 #1a1a1a;
+        }
+
+        .btn-copiar:active {
+            transform: translateY(2px);
+            box-shadow: 0 0px 0 #1a1a1a;
+        }
+
+        /* ===== CONTROLES ===== */
+        .controles {
+            background: #1e1e1e;
+            border-radius: 10px;
+            padding: 16px 14px;
+            border: 1px solid #3a322a;
+            margin-top: 8px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 0.7rem;
+            color: #6a5a4a;
+            border-top: 1px solid #3a322a;
+            padding-top: 12px;
+            font-style: italic;
+            letter-spacing: 0.3px;
+        }
+
+        /* ===== MOBILE FIRST — Ajustes para telas maiores ===== */
+        @media (min-width: 600px) {
+            body {
+                padding: 30px 20px;
+            }
+            .container {
+                padding: 28px 28px 20px;
+            }
+            .header h1 {
+                font-size: 2.6rem;
+                letter-spacing: 4px;
+            }
+            .header .sub {
+                font-size: 0.85rem;
+                letter-spacing: 6px;
+            }
+            .header .byline {
+                font-size: 0.8rem;
+            }
+            h2 {
+                font-size: 1.3rem;
+                padding-left: 14px;
+                border-left: 6px solid #6a5a4a;
+                margin: 20px 0 12px 0;
+            }
+            .col {
+                flex: 1 1 160px;
+                min-width: 130px;
+            }
+            .row {
+                gap: 12px 20px;
+            }
+            .ficha {
+                padding: 22px 28px;
+                margin-bottom: 20px;
+            }
+            .ficha h3 {
+                font-size: 1.9rem;
+                padding-right: 100px;
+            }
+            .ficha p {
+                font-size: 1.05rem;
+            }
+            .grid-2 {
+                gap: 4px 28px;
+            }
+            .desc-habilidade {
+                font-size: 0.95rem;
+                padding: 8px 14px;
+            }
+            .controles {
+                padding: 20px 22px;
+                margin-top: 12px;
+            }
+            .btn-primary {
+                padding: 14px 24px;
+                font-size: 1.1rem;
+                margin: 18px 0 8px 0;
+            }
+            .btn-copiar {
+                top: 16px;
+                right: 20px;
+                padding: 6px 16px;
+                font-size: 0.7rem;
+            }
+            .btn-nome {
+                font-size: 0.8rem;
+                padding: 8px 18px;
+            }
+            .btn-roll {
+                font-size: 0.75rem;
+                padding: 6px 14px;
+            }
+            .moedas-input input {
+                width: 80px;
+            }
+            .nome-group input {
+                flex: 1;
+            }
+            .footer {
+                font-size: 0.8rem;
+                padding-top: 14px;
+                margin-top: 24px;
+            }
+        }
+
+        @media (min-width: 900px) {
+            .container {
+                padding: 32px 36px 24px;
+            }
+            .header h1 {
+                font-size: 3rem;
+            }
+            .ficha {
+                padding: 26px 32px;
+            }
+            .controles {
+                padding: 24px 28px;
+            }
+        }
+
+        /* Pequenos ajustes para telas muito pequenas */
+        @media (max-width: 400px) {
+            .attr-group input {
+                width: 60px;
+            }
+            .btn-roll {
+                font-size: 0.65rem;
+                padding: 5px 10px;
+            }
+            .btn-nome {
+                font-size: 0.65rem;
+                padding: 6px 10px;
+            }
+            .btn-primary {
+                font-size: 0.9rem;
+                padding: 12px 16px;
+            }
+            .ficha h3 {
+                font-size: 1.3rem;
+                padding-right: 60px;
+            }
+        }
+
+        /* Para evitar que o botão copiar sobreponha o título em telas muito pequenas */
+        @media (max-width: 480px) {
+            .ficha h3 {
+                padding-right: 60px;
+            }
+            .btn-copiar {
+                top: 10px;
+                right: 10px;
+                padding: 4px 10px;
+                font-size: 0.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- HEADER -->
+    <div class="header">
+        <h1>⚔ Aventuras<br />de Bolso</h1>
+        <div class="sub">Tomo de Regras · Gerador</div>
+        <div class="byline">Regras por Andreas Fernandes · Arte por Jason Glover</div>
+    </div>
+
+    <!-- ===== FICHA PRONTA (VISUALIZAÇÃO) ===== -->
+    <div class="ficha" id="ficha">
+        <button class="btn-copiar" onclick="copiarFicha()">📋 Copiar TXT</button>
+        <h3 id="ficha-nome">Aelric</h3>
+        <div class="grid-2">
+            <div>
+                <p><strong>Força:</strong> <span id="f-forca">3</span></p>
+                <p><strong>Destreza:</strong> <span id="f-destreza">3</span></p>
+                <p><strong>Intelecto:</strong> <span id="f-intelecto">3</span></p>
+                <p><strong>Presença:</strong> <span id="f-presenca">3</span></p>
+            </div>
+            <div>
+                <p><strong>PV:</strong> <span id="f-pv">13</span></p>
+                <p><strong>Sorte:</strong> <span id="f-sorte">3</span></p>
+                <p><strong>Habilidade:</strong> <span id="f-habilidade">Nômade</span></p>
+                <div class="desc-habilidade" id="f-desc-habilidade">Conhecimento de locais e culturas distantes</div>
+            </div>
+        </div>
+        <hr style="border-color:#3a322a; margin:10px 0;" />
+        <div class="grid-2">
+            <div>
+                <p><strong>Arma 1:</strong> <span id="f-arma1">Espada</span></p>
+                <p><strong>Arma 2:</strong> <span id="f-arma2">Arco (10 flechas)</span></p>
+                <p><strong>Armadura:</strong> <span id="f-armadura">Couro + Escudo</span>
+                    <span style="font-size:0.8rem; color:#b0a090; display:block;" id="f-armadura-detalhe">RES 1 · Vantagem para aparar</span>
+                </p>
+            </div>
+            <div>
+                <p><strong>Item 1:</strong> <span id="f-item1">Tochas e Pederneira</span></p>
+                <p><strong>Item 2:</strong> <span id="f-item2">Kit Escalada e vara</span></p>
+                <p><strong>Item 3:</strong> <span id="f-item3">Poção de Cura</span></p>
+                <p><strong>Moedas:</strong> <span id="f-moedas">7</span></p>
+            </div>
+        </div>
+        <div style="margin-top:14px; font-size:0.85rem; color:#b0a090; background:#2a2a2a; padding:8px 12px; border-radius:8px; border-left:4px solid #6a5a4a;">
+            <p><strong>⚔️ Regras:</strong> Testes = 1d6 ≤ Atributo. Vantagem: 2 dados, usa o melhor. Desvantagem: usa o pior.</p>
+            <p><strong>💀 Ferimentos:</strong> Ferido (desvantagem), Incapacitado, Desfigurado, Hemorragia, Desmembrado, Morto.</p>
+        </div>
+    </div>
+
+    <!-- ===== BOTÃO GERAR COMPLETO (ENTRE FICHA E CONTROLES) ===== -->
+    <button class="btn-primary" onclick="gerarPersonagemCompleto()">⚡ Gerar Personagem Completo</button>
+
+    <!-- ===== CONTROLES EDITÁVEIS ===== -->
+    <div class="controles">
+        <!-- Nome -->
+        <h2>🧙 Nome do Aventureiro</h2>
+        <div class="row">
+            <div class="col" style="flex:3;">
+                <div class="nome-group">
+                    <input type="text" id="nome" placeholder="Ex: Adalgiso de Ferro" value="Aelric" />
+                    <button class="btn-nome" onclick="gerarNomeComImpeto()">⚡ Gerar Nome</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Atributos -->
+        <h2>🎲 Atributos</h2>
+        <div class="row">
+            <div class="col">
+                <label>Força (FOR)</label>
+                <div class="attr-group">
+                    <input type="number" id="forca" min="2" max="4" value="3" />
+                    <button class="btn-roll" onclick="rolarAtributo('forca')">Rolar</button>
+                </div>
+            </div>
+            <div class="col">
+                <label>Destreza (DES)</label>
+                <div class="attr-group">
+                    <input type="number" id="destreza" min="2" max="4" value="3" />
+                    <button class="btn-roll" onclick="rolarAtributo('destreza')">Rolar</button>
+                </div>
+            </div>
+            <div class="col">
+                <label>Intelecto (INT)</label>
+                <div class="attr-group">
+                    <input type="number" id="intelecto" min="2" max="4" value="3" />
+                    <button class="btn-roll" onclick="rolarAtributo('intelecto')">Rolar</button>
+                </div>
+            </div>
+            <div class="col">
+                <label>Presença (PRE)</label>
+                <div class="attr-group">
+                    <input type="number" id="presenca" min="2" max="4" value="3" />
+                    <button class="btn-roll" onclick="rolarAtributo('presenca')">Rolar</button>
+                </div>
+            </div>
+        </div>
+        <div style="margin-top: 4px;">
+            <button class="btn-roll" onclick="rolarTodosAtributos()" style="padding:6px 18px;">🎲 Rolar todos</button>
+        </div>
+
+        <!-- Habilidade -->
+        <h2>🛠️ Habilidade</h2>
+        <div class="row">
+            <div class="col" style="flex:3;">
+                <label for="habilidade">Escolha uma habilidade</label>
+                <select id="habilidade"></select>
+            </div>
+            <div class="col" style="flex:1;">
+                <label>&nbsp;</label>
+                <button class="btn-roll" onclick="sortearHabilidade()" style="width:100%;">🎲 Sortear</button>
+            </div>
+        </div>
+
+        <!-- Equipamento -->
+        <h2>🛡️ Equipamento</h2>
+        <div class="row">
+            <div class="col">
+                <label>Arma 1</label>
+                <select id="arma1"></select>
+            </div>
+            <div class="col">
+                <label>Arma 2</label>
+                <select id="arma2"></select>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <label>Armadura</label>
+                <select id="armadura"></select>
+            </div>
+            <div class="col">
+                <label>Item 1</label>
+                <select id="item1"></select>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <label>Item 2</label>
+                <select id="item2"></select>
+            </div>
+            <div class="col">
+                <label>Item 3</label>
+                <select id="item3"></select>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <label>Moedas (2d6)</label>
+                <div class="moedas-input">
+                    <input type="number" id="moedas" min="2" max="12" value="7" />
+                    <button class="btn-roll" onclick="rolarMoedas()">🎲 Rolar</button>
+                </div>
+            </div>
+            <div class="col" style="display:flex; align-items:flex-end; justify-content:flex-end;">
+                <button class="btn-roll" onclick="sortearEquipamento()">🎲 Sortear tudo</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        CC BY 4.0 · Andreas Fernandes &amp; Jason Glover
+    </div>
+</div>
+
+<script>
+    // ===== LISTAS DE NOMES E EPÍTETOS (100 cada) =====
+    const NOMES = [
+        'Adalgiso', 'Belmira', 'Corvino', 'Dalva', 'Edelmiro', 'Fagundes', 'Gorete',
+        'Hildo', 'Iracema', 'Jurema', 'Kalim', 'Lourenço', 'Marcolino', 'Nazaré',
+        'Odorico', 'Pilar', 'Quintino', 'Rufino', 'Sinhá', 'Tibúrcio', 'Ubirajara',
+        'Valdomiro', 'Xisto', 'Zulmira', 'Aldebrando', 'Ceslau', 'Doralice',
+        'Eusébio', 'Firmina', 'Genoveva', 'Honorato', 'Idalina', 'Januário',
+        'Leocádia', 'Mundico', 'Otávia', 'Prudêncio', 'Rosalvo', 'Sebastiana', 'Teotônio',
+        'Anastácio', 'Balbina', 'Cândido', 'Donato', 'Eleutério', 'Fabrícia', 'Gaudêncio',
+        'Hermínia', 'Inocêncio', 'Juvêncio', 'Laudelina', 'Modesto', 'Nicanor', 'Olegário',
+        'Palmira', 'Querência', 'Remigio', 'Severina', 'Taciana', 'Ulisses', 'Virgílio',
+        'Waldemar', 'Xaveria', 'Yolanda', 'Zacarias', 'Abelardo', 'Benedita', 'Celestino',
+        'Domingas', 'Efigênia', 'Florêncio', 'Gertrudes', 'Hilário', 'Iolanda', 'Jerônimo',
+        'Lucrécia', 'Marcelino', 'Natividade', 'Olímpio', 'Petrônio', 'Quitéria', 'Raimundo',
+        'Sabina', 'Tertuliano', 'Umbelina', 'Valentim', 'Wenceslau', 'Xênia', 'Zacarias',
+        'Alarico', 'Bernardina', 'Clotário', 'Dinorá', 'Estácio', 'Francelina', 'Gualberto',
+        'Heloísa', 'Isidoro', 'Jacinta', 'Liberato', 'Mafalda', 'Norberto', 'Ondina',
+        'Pio', 'Ramiro', 'Salustiana', 'Tadeu', 'Urbano', 'Vitorino', 'Zuleica'
+    ];
+
+    const EPITETOS = [
+        'de Ferro', 'do Poço', 'Nove-Dedos', 'Trinca-Ossos', 'Boca-de-Cinza',
+        'Come-Vela', 'da Torre Rachada', 'Mão-Fria', 'Sem-Sombra', 'Rasga-Mortalha',
+        'do Esgoto Baixo', 'Pé-de-Chumbo', 'Meia-Noite', 'Cava-Fundo', 'do Ossário',
+        'Perde-Dente', 'da Ponte Velha', 'Fura-Barril', 'Conta-Moeda', 'Sete-Cicatrizes',
+        'do Breu', 'Casca-Grossa', 'Olho-Vivo', 'Pisa-Fofo', 'da Lua Cheia',
+        'Despedaça', 'Sangue-Frio', 'da Capa Negra', 'Trovejante', 'Coração de Pedra',
+        'do Vento', 'Cinza-Viva', 'Mata-Rato', 'da Viela Escura', 'Pés-Ligeiros',
+        'Cabeça de Vento', 'da Adaga Secreta', 'Boa-Estrela', 'do Destino', 'Mão de Ferro',
+        'do Canto Sombrio', 'Chama-Viva', 'Pele-de-Couro', 'da Montanha', 'Sussurrante',
+        'do Lago Negro', 'Casca de Árvore', 'Ponta de Lança', 'da Muralha', 'Foice de Prata',
+        'do Cruzamento', 'Olhos de Gato', 'Punho de Aço', 'da Névoa', 'Caminhante',
+        'do Eco', 'Carranca', 'Pé de Chumbo', 'da Rocha', 'Sombra Fugaz',
+        'do Abismo', 'Mata-Sol', 'da Hora Morta', 'Trova-Flechas', 'Barril de Pólvora',
+        'do Portão', 'Desgastado', 'da Penumbra', 'Fala-Baixo', 'Ponta de Osso',
+        'da Torre', 'Escorregadio', 'do Deserto', 'Casca-de-Couro', 'Estrela da Manhã',
+        'do Labirinto', 'Triturador', 'da Estrada Velha', 'Pé de Vento', 'Rasga-Céu',
+        'do Vale', 'Cão de Guerra', 'da Fuligem', 'Fura-Nuvens', 'Sem-Teto',
+        'da Forca', 'Casca de Ferro', 'do Cemitério', 'Olho de Águia', 'Pisa-Bravo',
+        'da Muralha Sul', 'Corta-Vento', 'do Pantanal', 'Trovão de Pedra', 'da Fenda',
+        'Cavaleiro de Sombra', 'do Fogo Morto', 'Ponta de Marfim', 'da Neblina',
+        'Cão de Caça', 'do Crepúsculo', 'Casca de Osso', 'da Última Hora', 'Mão de Ouro'
+    ];
+
+    // ===== DESCRIÇÕES DAS HABILIDADES =====
+    const DESCRICOES_HABILIDADES = {
+        "Acrobata": "Vantagem para escalar, pular, correr, se equilibrar.",
+        "Alquimista": "Vantagem para identificar líquidos e ingredientes. Pode criar poções.",
+        "Artista": "Sabe cantar e tocar. Entende de artes.",
+        "Atirador": "Vantagem para atirar e arremessar.",
+        "Berserker": "Opte por desvantagem durante um combate para causar dano dobrado.",
+        "Cozinheiro": "Sabe cozinhar, identificar ingredientes.",
+        "Curandeiro": "Pode curar D6 PV e estabilizar ferimentos.",
+        "Engenhoqueiro": "Pode criar um item de uso único útil.",
+        "Ferreiro": "Pode consertar/criar armas e armaduras.",
+        "Feitiçaria": "Sabe conjurar feitiços de pergaminhos e itens mágicos. Inicia com 3 pergaminhos.",
+        "Ladroagem": "Vantagem para esgueirar, esconder e furtar.",
+        "Guerreiro": "Vantagem para ataque com armas corpo a corpo.",
+        "Lutador": "Vantagem ataque desarmado. Causa dano normal desarmado.",
+        "Misticismo": "Conhecimento oculto de idiomas proibidos e criaturas sobrenaturais.",
+        "Nômade": "Conhecimento de locais e culturas distantes.",
+        "Observador": "Vantagem para perceber coisas e iniciativa.",
+        "Persuasão": "Vantagem para convencer, barganhar e intimidar.",
+        "Resistente": "Vantagem para resistir a venenos, drogas e doenças.",
+        "Selvagem": "Vantagem para domar e caçar animais.",
+        "Sensitivo": "Pode sentir o sobrenatural.",
+        "Sobrevivente": "Vantagem para encontrar abrigo, alimento, água e se localizar nos ermos."
+    };
+
+    const HABILIDADES = Object.keys(DESCRICOES_HABILIDADES);
+
+    const ARMAS = [
+        "Adagas (arremesso)", "Bastão/Cajado/Porrete", "Chicote",
+        "Espada", "Machado", "Mangual", "Bumerangue", "Arco (10 flechas)"
+    ];
+
+    const DETALHES_ARMADURA = {
+        "Sem Armadura (item extra)": "Nenhuma proteção · item extra",
+        "Couro + Escudo": "RES 1 · Vantagem para aparar",
+        "Cota de Malha": "RES 2"
+    };
+
+    const ARMADURAS = Object.keys(DETALHES_ARMADURA);
+
+    const ITENS = [
+        "Tochas e Pederneira",
+        "Kit Escalada e vara",
+        "6 Suprimentos e cantil",
+        "Espelho de mão e Luneta",
+        "Ferramentas de Arrombamento",
+        "Ferramentas de escavar",
+        "Kit Escriba",
+        "Mapa Local",
+        "Ferramenta de Reparos",
+        "Kit Alquimia",
+        "Poção de Cura",
+        "Lanterna e Frasco de Óleo"
+    ];
+
+    // ===== GERADOR DE NOMES =====
+    function gerarNomeComImpeto() {
+        const nome = NOMES[Math.floor(Math.random() * NOMES.length)];
+        let nomeCompleto = nome;
+        if (Math.random() < 0.7) {
+            const epiteto = EPITETOS[Math.floor(Math.random() * EPITETOS.length)];
+            nomeCompleto = nome + ' ' + epiteto;
+        }
+        document.getElementById('nome').value = nomeCompleto;
+        atualizarFicha();
+    }
+
+    // ===== UTILITÁRIOS =====
+    function roll1d6() {
+        return Math.floor(Math.random() * 6) + 1;
+    }
+
+    function valorAtributo(dado) {
+        if (dado <= 2) return 2;
+        if (dado <= 4) return 3;
+        return 4;
+    }
+
+    function randomFrom(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function pickRandomDistinct(arr, count) {
+        const copy = [...arr];
+        shuffleArray(copy);
+        return copy.slice(0, count);
+    }
+
+    // ===== POPULAR SELECTS =====
+    function populateSelect(id, options) {
+        const sel = document.getElementById(id);
+        sel.innerHTML = '';
+        options.forEach(opt => {
+            const op = document.createElement('option');
+            op.value = opt;
+            op.textContent = opt;
+            sel.appendChild(op);
+        });
+    }
+
+    populateSelect('habilidade', HABILIDADES);
+    populateSelect('arma1', ARMAS);
+    populateSelect('arma2', ARMAS);
+    populateSelect('armadura', ARMADURAS);
+    populateSelect('item1', ITENS);
+    populateSelect('item2', ITENS);
+    populateSelect('item3', ITENS);
+
+    // ===== AÇÕES =====
+    function rolarAtributo(id) {
+        const dado = roll1d6();
+        const val = valorAtributo(dado);
+        document.getElementById(id).value = val;
+        atualizarFicha();
+    }
+
+    function rolarTodosAtributos() {
+        const ids = ['forca', 'destreza', 'intelecto', 'presenca'];
+        ids.forEach(id => {
+            const dado = roll1d6();
+            const val = valorAtributo(dado);
+            document.getElementById(id).value = val;
+        });
+        atualizarFicha();
+    }
+
+    function rolarMoedas() {
+        const total = roll1d6() + roll1d6();
+        document.getElementById('moedas').value = total;
+        atualizarFicha();
+    }
+
+    function sortearHabilidade() {
+        const hab = randomFrom(HABILIDADES);
+        document.getElementById('habilidade').value = hab;
+        atualizarFicha();
+    }
+
+    function sortearEquipamento() {
+        const armasEscolhidas = pickRandomDistinct(ARMAS, 2);
+        document.getElementById('arma1').value = armasEscolhidas[0];
+        document.getElementById('arma2').value = armasEscolhidas[1];
+        document.getElementById('armadura').value = randomFrom(ARMADURAS);
+        const itensEscolhidos = pickRandomDistinct(ITENS, 3);
+        document.getElementById('item1').value = itensEscolhidos[0];
+        document.getElementById('item2').value = itensEscolhidos[1];
+        document.getElementById('item3').value = itensEscolhidos[2];
+        rolarMoedas();
+        atualizarFicha();
+    }
+
+    function gerarPersonagemCompleto() {
+        rolarTodosAtributos();
+        sortearHabilidade();
+        sortearEquipamento();
+        gerarNomeComImpeto();
+        atualizarFicha();
+    }
+
+    // ===== ATUALIZAR FICHA =====
+    function atualizarFicha() {
+        const forca = parseInt(document.getElementById('forca').value) || 2;
+        const destreza = parseInt(document.getElementById('destreza').value) || 2;
+        const intelecto = parseInt(document.getElementById('intelecto').value) || 2;
+        const presenca = parseInt(document.getElementById('presenca').value) || 2;
+        const pv = 10 + forca;
+        const sorte = 3;
+        const nome = document.getElementById('nome').value || "Sem nome";
+        const habilidade = document.getElementById('habilidade').value || "Nenhuma";
+        const descHabilidade = DESCRICOES_HABILIDADES[habilidade] || "Descrição não disponível.";
+        const arma1 = document.getElementById('arma1').value || "Nenhuma";
+        const arma2 = document.getElementById('arma2').value || "Nenhuma";
+        const armadura = document.getElementById('armadura').value || "Nenhuma";
+        const detalheArmadura = DETALHES_ARMADURA[armadura] || "";
+        const item1 = document.getElementById('item1').value || "Nenhum";
+        const item2 = document.getElementById('item2').value || "Nenhum";
+        const item3 = document.getElementById('item3').value || "Nenhum";
+        const moedas = document.getElementById('moedas').value || "0";
+
+        document.getElementById('ficha-nome').textContent = nome;
+        document.getElementById('f-forca').textContent = forca;
+        document.getElementById('f-destreza').textContent = destreza;
+        document.getElementById('f-intelecto').textContent = intelecto;
+        document.getElementById('f-presenca').textContent = presenca;
+        document.getElementById('f-pv').textContent = pv;
+        document.getElementById('f-sorte').textContent = sorte;
+        document.getElementById('f-habilidade').textContent = habilidade;
+        document.getElementById('f-desc-habilidade').textContent = descHabilidade;
+        document.getElementById('f-arma1').textContent = arma1;
+        document.getElementById('f-arma2').textContent = arma2;
+        document.getElementById('f-armadura').textContent = armadura;
+        document.getElementById('f-armadura-detalhe').textContent = detalheArmadura;
+        document.getElementById('f-item1').textContent = item1;
+        document.getElementById('f-item2').textContent = item2;
+        document.getElementById('f-item3').textContent = item3;
+        document.getElementById('f-moedas').textContent = moedas;
+    }
+
+    // ===== COPIAR FICHA EM TXT =====
+    function copiarFicha() {
+        const nome = document.getElementById('ficha-nome').textContent;
+        const forca = document.getElementById('f-forca').textContent;
+        const destreza = document.getElementById('f-destreza').textContent;
+        const intelecto = document.getElementById('f-intelecto').textContent;
+        const presenca = document.getElementById('f-presenca').textContent;
+        const pv = document.getElementById('f-pv').textContent;
+        const sorte = document.getElementById('f-sorte').textContent;
+        const habilidade = document.getElementById('f-habilidade').textContent;
+        const descHabilidade = document.getElementById('f-desc-habilidade').textContent;
+        const arma1 = document.getElementById('f-arma1').textContent;
+        const arma2 = document.getElementById('f-arma2').textContent;
+        const armadura = document.getElementById('f-armadura').textContent;
+        const detalheArmadura = document.getElementById('f-armadura-detalhe').textContent;
+        const item1 = document.getElementById('f-item1').textContent;
+        const item2 = document.getElementById('f-item2').textContent;
+        const item3 = document.getElementById('f-item3').textContent;
+        const moedas = document.getElementById('f-moedas').textContent;
+
+        const texto = 
+`========================================
+  AVENTURAS DE BOLSO — FICHA
+========================================
+Nome: ${nome}
+----------------------------------------
+Força:    ${forca}
+Destreza: ${destreza}
+Intelecto:${intelecto}
+Presença: ${presenca}
+PV:       ${pv}
+Sorte:    ${sorte}
+----------------------------------------
+Habilidade: ${habilidade}
+  ${descHabilidade}
+----------------------------------------
+Equipamento:
+  Arma 1:   ${arma1}
+  Arma 2:   ${arma2}
+  Armadura: ${armadura}
+  ${detalheArmadura}
+  Item 1:   ${item1}
+  Item 2:   ${item2}
+  Item 3:   ${item3}
+  Moedas:   ${moedas}
+========================================`;
+
+        navigator.clipboard.writeText(texto).then(() => {
+            alert('Ficha copiada para a área de transferência!');
+        }).catch(() => {
+            const textarea = document.createElement('textarea');
+            textarea.value = texto;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            alert('Ficha copiada!');
+        });
+    }
+
+    // ===== INICIALIZAÇÃO =====
+    window.onload = function() {
+        gerarPersonagemCompleto();
+    };
+
+    document.querySelectorAll('input, select').forEach(el => {
+        el.addEventListener('change', atualizarFicha);
+        el.addEventListener('input', atualizarFicha);
+    });
+</script>
+</body>
+</html>
